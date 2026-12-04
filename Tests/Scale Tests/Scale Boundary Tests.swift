@@ -60,8 +60,8 @@ extension `Scale Boundary Tests` {
         func `a position selects and sets one factor`() {
             enum Axis {}
             var scale = Scale<3, Double>(x: 2, y: 3, z: 5)
-            let position = Ordinal(UInt(1))
-            let index = Tagged<Axis, Ordinal>(Ordinal(UInt(2)))
+            let position: Ordinal = 1
+            let index: Tagged<Axis, Ordinal> = 2
             #expect(scale[0] == 2)
             #expect(scale[position] == 3)
             #expect(scale[index.position] == 5)
