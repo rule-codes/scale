@@ -5,6 +5,7 @@ Use this package when you need per-axis multiplicative factors of a fixed dimens
 ## Laws
 
 - Equality and hashing compare factor by factor in index order, with the scalar's own equality, so a NaN factor makes a scale unequal to itself.
+- A factor is read and written by its position, an `Ordinal` (`scale[0]`, `scale[position]`; a typed `Index<T>` passes `index.position`). A position outside `0..<N` traps.
 - Ordering exists only for one factor and follows the scalar's `<`.
 - `identity`, `double`, `half` and `uniform(_:)` set every factor to the same value.
 - Concatenation multiplies factor by factor; `identity` is its neutral element.

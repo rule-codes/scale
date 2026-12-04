@@ -57,6 +57,19 @@ extension `Scale Boundary Tests` {
         }
 
         @Test
+        func `a position selects and sets one factor`() {
+            enum Axis {}
+            var scale = Scale<3, Double>(x: 2, y: 3, z: 5)
+            let position = Ordinal(UInt(1))
+            let index = Tagged<Axis, Ordinal>(Ordinal(UInt(2)))
+            #expect(scale[0] == 2)
+            #expect(scale[position] == 3)
+            #expect(scale[index.position] == 5)
+            scale[position] = 7
+            #expect(scale == Scale(x: 2, y: 7, z: 5))
+        }
+
+        @Test
         func `a NaN factor is not equal to itself`() {
             #expect(Scale<1, Double>(.nan) != Scale<1, Double>(.nan))
         }

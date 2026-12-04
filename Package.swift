@@ -14,11 +14,15 @@ let package = Package(
     products: [
         .library(name: "Scale", targets: ["Scale"])
     ],
-    dependencies: [],
+    dependencies: [
+        .package(url: "https://github.com/rule-codes/ordinal", branch: "main")
+    ],
     targets: [
         .target(
             name: "Scale",
-            dependencies: [],
+            dependencies: [
+                .product(name: "Ordinal", package: "ordinal")
+            ],
             path: "Sources/Scale"
         ),
         .testTarget(
