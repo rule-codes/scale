@@ -13,9 +13,9 @@ extension Scale: Swift::Sendable where Scalar: Swift::Sendable {}
 extension Scale {
 
     @inlinable
-    public subscript(index: Ordinal) -> Scalar {
-        get { factors[index] }
-        set { factors[index] = newValue }
+    public subscript(position: Ordinal) -> Scalar {
+        get { factors[position] }
+        set { factors[position] = newValue }
     }
 }
 
