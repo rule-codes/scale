@@ -124,7 +124,7 @@ extension Scale where Scalar: FloatingPoint {
         with rhs: Self
     ) -> Self {
         var result = lhs.factors
-        (0..<N).forEach { i in
+        for i in (0..<N) {
             result[i] = lhs.factors[i] * rhs.factors[i]
         }
         return Self(result)
@@ -138,7 +138,7 @@ extension Scale where Scalar: FloatingPoint {
     @inlinable
     public static func inverted(_ scale: Self) -> Self {
         var result = scale.factors
-        (0..<N).forEach { i in
+        for i in (0..<N) {
             result[i] = 1 / scale.factors[i]
         }
         return Self(result)
@@ -230,7 +230,7 @@ extension Scale: Swift::Hashable where Scalar: Swift::Hashable {
 
     @inlinable
     public func hash(into hasher: inout Hasher) {
-        (0..<N).forEach { i in
+        for i in (0..<N) {
             hasher.combine(factors[i])
         }
     }
