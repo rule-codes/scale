@@ -1,6 +1,6 @@
 # scale
 
-Use this package when you need per-axis multiplicative factors of a fixed dimension, such as the scale part of a geometric transform, that you combine, invert and store. Start from `Scale<N, Scalar>`; a single factor is `Scale<1, Scalar>`, which also does scalar arithmetic and percent conversion. Use swift-percent instead when the value is a percentage you want to compare and print, and swift-ratio when the factor converts between two typed domains.
+Use this package when you need per-axis multiplicative factors of a fixed dimension, such as the scale part of a geometric transform, that you combine, invert and store. Start from `Scale<N, Scalar>`; a single factor is `Scale<1, Scalar>`, which also does scalar arithmetic and percent conversion. Use percent instead when the value is a percentage you want to compare and print, and ratio when the factor converts between two typed domains.
 
 ## Laws
 
