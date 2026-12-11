@@ -36,6 +36,14 @@ extension `Scale Boundary Tests` {
         }
 
         @Test
+        func `a zero factor concatenated with its inverse gives NaN`() {
+            let scale = Scale<2, Double>(x: 0, y: 4)
+            let product = scale.concatenating(scale.inverted)
+            #expect(product.x.isNaN)
+            #expect(product.y == 1)
+        }
+
+        @Test
         func `negation flips every factor`() {
             #expect(-Scale<3, Double>(x: 1, y: -2, z: 0) == Scale(x: -1, y: 2, z: 0))
         }
