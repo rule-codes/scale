@@ -11,7 +11,7 @@
         func `Scale encode by hand`() {
             let encoder = JSONEncoder()
             Self.record("Scale.encode(to:)", expected: 10) {
-                Benchmark.consume(try? encoder.encode(Scale<2, Double>(x: 2, y: 4)))
+                do { Benchmark.consume(try encoder.encode(Scale<2, Double>(x: 2, y: 4))) } catch {}
             }
         }
 
@@ -19,7 +19,7 @@
         func `Scale decode by hand`() {
             let decoder = JSONDecoder()
             Self.record("Scale.init(from:)", expected: 14) {
-                Benchmark.consume(try? decoder.decode(Scale<2, Double>.self, from: Self.encoded))
+                do { Benchmark.consume(try decoder.decode(Scale<2, Double>.self, from: Self.encoded)) } catch {}
             }
         }
     }

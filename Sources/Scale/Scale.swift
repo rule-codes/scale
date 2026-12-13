@@ -216,7 +216,7 @@ where N == 1, Scalar: Swift::ExpressibleByFloatLiteral & FloatingPoint {
 }
 
 extension Scale: Swift::ExpressibleByIntegerLiteral
-where N == 1, Scalar: Swift::ExpressibleByIntegerLiteral & FloatingPoint {
+where N == 1, Scalar: FloatingPoint {
 
     public typealias IntegerLiteralType = Scalar.IntegerLiteralType
 

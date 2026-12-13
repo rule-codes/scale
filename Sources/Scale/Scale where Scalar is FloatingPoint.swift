@@ -37,7 +37,7 @@ public func sqrt<Scalar: FloatingPoint>(
     Scale(value.value.squareRoot())
 }
 
-extension Scale where Scalar: SignedNumeric & FloatingPoint {
+extension Scale where Scalar: FloatingPoint {
 
     @inlinable
     public static prefix func - (scale: Self) -> Self {
@@ -50,7 +50,7 @@ extension Scale where Scalar: SignedNumeric & FloatingPoint {
 }
 
 @inlinable
-public func abs<Scalar: FloatingPoint & Comparable>(
+public func abs<Scalar: FloatingPoint>(
     _ value: Scale<1, Scalar>
 ) -> Scale<1, Scalar> {
     value.value < 0 ? Scale(-value.value) : value
