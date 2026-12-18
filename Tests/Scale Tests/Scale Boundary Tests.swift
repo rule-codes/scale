@@ -78,6 +78,31 @@ extension `Scale Boundary Tests` {
         }
 
         @Test
+        func `a scale concatenated with its inverse is the identity up to rounding`() {
+            let scale = Scale<3, Double>(x: 3, y: 0.1, z: -7)
+            let product = scale.concatenating(scale.inverted)
+            #expect(abs(product.x - 1) <= 1e-15)
+            #expect(abs(product.y - 1) <= 1e-15)
+            #expect(abs(product.z - 1) <= 1e-15)
+        }
+
+        @Test(.timeLimit(.minutes(1)))
+        func `a position outside the factors traps`() async {
+            #if os(macOS) || os(Linux) || os(Windows)
+                await #expect(processExitsWith: .failure) {
+                    let scale = Scale<3, Double>(x: 2, y: 3, z: 5)
+                    let position: Ordinal = 3
+                    _ = scale[position]
+                }
+                await #expect(processExitsWith: .failure) {
+                    var scale = Scale<2, Double>(x: 2, y: 3)
+                    let position: Ordinal = 2
+                    scale[position] = 1
+                }
+            #endif
+        }
+
+        @Test
         func `a NaN factor is not equal to itself`() {
             #expect(Scale<1, Double>(.nan) != Scale<1, Double>(.nan))
         }
