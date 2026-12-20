@@ -60,8 +60,14 @@
 
         @Test
         func `Scale init by hand`() {
-            Self.record("Scale.init(_:)", expected: 0) {
+            Self.record("Scale.init(_: InlineArray<N, Scalar>)", expected: 0) {
                 Benchmark.consume(Scale<2, Double>([1.5, 2.5]))
+            }
+        }
+
+        @Test
+        func `Scale scalar init by hand`() {
+            Self.record("Scale.init(_: Scalar)", expected: 0) {
                 Benchmark.consume(Scale<1, Double>(1.5))
             }
         }
