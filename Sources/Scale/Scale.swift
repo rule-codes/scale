@@ -63,13 +63,6 @@ extension Scale where N == 1, Scalar: FloatingPoint {
     public var percent: Scalar { value * 100 }
 }
 
-extension Scale where N == 1, Scalar: BinaryFloatingPoint {
-
-    @inlinable
-    @_disfavoredOverload
-    public static var pi: Self { Self(Scalar.pi) }
-}
-
 extension Scale where N == 2 {
 
     @inlinable
