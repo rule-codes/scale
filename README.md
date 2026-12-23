@@ -4,6 +4,13 @@ Use this package when you need per-axis multiplicative factors of a fixed dimens
 
 Class: atom.
 
+Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence), from €1,000 a year.
+
+## Install
+
+- `.package(url: "https://github.com/rule-codes/scale", branch: "main")`
+- `.product(name: "Scale", package: "scale")`
+
 ## Products
 
 - `Scale` (library)
