@@ -1,6 +1,5 @@
 #if (os(macOS) || os(Linux)) && !DEBUG
     import Benchmark
-    import Ordinal
     import Scale
     import Testing
 
@@ -97,8 +96,8 @@
         func `Scale subscript by hand`() {
             Self.record("Scale.subscript(_:)", expected: 0) {
                 var scale = Self.plane
-                scale[1 as Ordinal] = 5
-                Benchmark.consume(scale[0 as Ordinal])
+                scale[1] = 5
+                Benchmark.consume(scale[0])
             }
         }
 

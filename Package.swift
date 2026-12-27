@@ -15,13 +15,13 @@ let package = Package(
         .library(name: "Scale", targets: ["Scale"])
     ],
     dependencies: [
-        .package(url: "https://github.com/rule-codes/ordinal", branch: "main")
+        .package(url: "https://github.com/rule-codes/finite", branch: "main")
     ],
     targets: [
         .target(
             name: "Scale",
             dependencies: [
-                .product(name: "Ordinal", package: "ordinal")
+                .product(name: "Finite", package: "finite")
             ],
             path: "Sources/Scale"
         ),

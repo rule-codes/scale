@@ -65,14 +65,12 @@ extension `Scale Boundary Tests` {
         }
 
         @Test
-        func `a position selects and sets one factor`() {
-            enum Axis {}
+        func `a position selects and sets one factor`() throws {
             var scale = Scale<3, Double>(x: 2, y: 3, z: 5)
-            let position: Ordinal = 1
-            let index: Tagged<Axis, Ordinal> = 2
-            #expect(scale[0] == 2)
+            let position = try #require(Finite.Ordinal<3>(1 as Ordinal))
+            #expect(scale[.zero] == 2)
             #expect(scale[position] == 3)
-            #expect(scale[index.position] == 5)
+            #expect(try scale[#require(Finite.Ordinal<3>.max())] == 5)
             scale[position] = 7
             #expect(scale == Scale(x: 2, y: 7, z: 5))
         }
@@ -86,20 +84,10 @@ extension `Scale Boundary Tests` {
             #expect(abs(product.z - 1) <= 1e-15)
         }
 
-        @Test(.timeLimit(.minutes(1)))
-        func `a position outside the factors traps`() async {
-            #if os(macOS) || os(Linux) || os(Windows)
-                await #expect(processExitsWith: .failure) {
-                    let scale = Scale<3, Double>(x: 2, y: 3, z: 5)
-                    let position: Ordinal = 3
-                    _ = scale[position]
-                }
-                await #expect(processExitsWith: .failure) {
-                    var scale = Scale<2, Double>(x: 2, y: 3)
-                    let position: Ordinal = 2
-                    scale[position] = 1
-                }
-            #endif
+        @Test
+        func `no position outside the factors can be made`() {
+            #expect(Finite.Ordinal<3>(2 as Ordinal) != nil)
+            #expect(Finite.Ordinal<3>(3 as Ordinal) == nil)
         }
 
         @Test

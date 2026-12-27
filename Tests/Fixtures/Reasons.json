@@ -1,0 +1,16 @@
+[
+  {
+    "place": "Sources/Scale/Scale.swift concatenate index",
+    "digest": "db93cfff8289c0e6-a9f007593c9f4f93",
+    "claim": "safe",
+    "reason": "The loop runs over the indices of result, which is a copy of lhs.factors. Scale declares factors as InlineArray<N, Scalar>, and both scales have the same N, so each index of one is an index of the other.",
+    "writer": 9903
+  },
+  {
+    "place": "Sources/Scale/Scale.swift == index",
+    "digest": "a7eafc4138be3be1-a9f007593c9f4f93",
+    "claim": "safe",
+    "reason": "The loop runs over lhs.factors.indices. Scale declares factors as InlineArray<N, Scalar>, and both scales have the same N, so each index of one is an index of the other.",
+    "writer": 9903
+  }
+]

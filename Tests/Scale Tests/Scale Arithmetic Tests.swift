@@ -54,6 +54,13 @@ extension `Scale Arithmetic Tests` {
             }
         }
 
+        @Test func `A negative dimension decodes from nothing`() {
+            func decode<let N: Int>(_: [N of Int].Type) throws -> Scale<N, Int> {
+                try JSONDecoder().decode(Scale<N, Int>.self, from: Data("[]".utf8))
+            }
+            #expect(throws: DecodingError.self) { _ = try decode([-1 of Int].self) }
+        }
+
         @Test func `Encoding does not require decoding`() throws {
             struct Factor: Encodable { let value: Int }
             let scale = Scale<1, Factor>([Factor(value: 2)])

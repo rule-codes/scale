@@ -13,7 +13,7 @@ extension Scale: Swift::Sendable where Scalar: Swift::Sendable {}
 extension Scale {
 
     @inlinable
-    public subscript(position: Ordinal) -> Scalar {
+    public subscript(position: Finite.Ordinal<N>) -> Scalar {
         get { factors[position] }
         set { factors[position] = newValue }
     }
@@ -60,7 +60,7 @@ extension Scale where N == 1, Scalar: FloatingPoint {
 
     public static func percent(_ value: Scalar) -> Self { Self(value / 100) }
 
-    public var percent: Scalar { value * 100 }
+    public var percent: Scalar { value * Scalar(100) }
 }
 
 extension Scale where N == 2 {
@@ -117,8 +117,8 @@ extension Scale where Scalar: FloatingPoint {
         with rhs: Self
     ) -> Self {
         var result = lhs.factors
-        for i in (0..<N) {
-            result[i] = lhs.factors[i] * rhs.factors[i]
+        for i in result.indices {
+            result[i] *= rhs.factors[i]
         }
         return Self(result)
     }
@@ -131,8 +131,8 @@ extension Scale where Scalar: FloatingPoint {
     @inlinable
     public static func inverted(_ scale: Self) -> Self {
         var result = scale.factors
-        for i in (0..<N) {
-            result[i] = 1 / scale.factors[i]
+        for i in result.indices {
+            result[i] = 1 / result[i]
         }
         return Self(result)
     }
@@ -148,7 +148,7 @@ extension Scale where Scalar: FloatingPoint {
 
         public func encode(to encoder: any Encoder) throws {
             var container = encoder.unkeyedContainer()
-            for i in 0..<N {
+            for i in factors.indices {
                 try container.encode(factors[i])
             }
         }
@@ -158,10 +158,10 @@ extension Scale where Scalar: FloatingPoint {
 
         public init(from decoder: any Decoder) throws {
             var container = try decoder.unkeyedContainer()
-            if let count = container.count, count != N {
+            guard N >= 0 else {
                 throw DecodingError.dataCorruptedError(
                     in: container,
-                    debugDescription: "Expected exactly \(N) scale factors"
+                    debugDescription: "No scale has \(N) factors"
                 )
             }
             let factors: InlineArray<N, Scalar> = try InlineArray { _ in
@@ -190,7 +190,7 @@ extension Scale: Swift::Equatable where Scalar: Swift::Equatable {
 
     @inlinable
     public static func == (lhs: Self, rhs: Self) -> Bool {
-        for i in 0..<N {
+        for i in lhs.factors.indices {
             if lhs.factors[i] != rhs.factors[i] { return false }
         }
         return true
@@ -223,7 +223,7 @@ extension Scale: Swift::Hashable where Scalar: Swift::Hashable {
 
     @inlinable
     public func hash(into hasher: inout Hasher) {
-        for i in (0..<N) {
+        for i in factors.indices {
             hasher.combine(factors[i])
         }
     }

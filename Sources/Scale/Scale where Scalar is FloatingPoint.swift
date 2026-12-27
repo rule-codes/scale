@@ -42,8 +42,8 @@ extension Scale where Scalar: FloatingPoint {
     @inlinable
     public static prefix func - (scale: Self) -> Self {
         var result = scale.factors
-        for i in (0..<N) {
-            result[i] = -scale.factors[i]
+        for i in result.indices {
+            result[i] = -result[i]
         }
         return Self(result)
     }
