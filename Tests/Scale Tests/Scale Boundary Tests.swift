@@ -68,7 +68,7 @@ extension `Scale Boundary Tests` {
         func `a position selects and sets one factor`() throws {
             var scale = Scale<3, Double>(x: 2, y: 3, z: 5)
             let position = try #require(Finite.Ordinal<3>(1 as Ordinal))
-            #expect(scale[.zero] == 2)
+            #expect(scale[0] == 2)
             #expect(scale[position] == 3)
             #expect(try scale[#require(Finite.Ordinal<3>.max())] == 5)
             scale[position] = 7
